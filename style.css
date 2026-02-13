@@ -1,0 +1,221 @@
+/* Mobile-first single-screen layout; keep everything within viewport */
+html,body{
+  height:100%;
+  margin:0;
+  background: #fff9f0;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color: rgba(0,0,0,0);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  transition: background 240ms ease, color 240ms ease;
+}
+
+/* Dark theme */
+body.dark{
+  background: #0f1412;
+  color: #dfeee3;
+}
+
+#app{
+  width:100vw;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:relative;
+  overflow:hidden;
+}
+
+/* Top timer bar - static full-width (not floating) */
+.timer {
+  position:absolute;
+  top:0;
+  left:0;
+  right:0;
+  width:100%;
+  height:12px;
+  background: rgba(0,0,0,0.08);
+  border-radius:0;
+  overflow:hidden;
+  box-shadow: none;
+}
+/* progress bar uses solid colors (no gradients) */
+.timer .bar {
+  height:100%;
+  width:100%;
+  background: #ff7a00;
+  transition: width 120ms linear, background-color 240ms linear;
+}
+
+/* Dark mode: make the timer background subtle on dark theme */
+body.dark .timer {
+  background: rgba(255,255,255,0.03);
+}
+body.dark .timer .bar {
+  /* slightly brighter on dark bg */
+  background: #ff9a2b;
+}
+
+/* Counter panel anchored bottom - full width, not floating */
+.controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display:flex;
+  gap:10px;
+  align-items:center;
+  background: rgba(255,255,255,0.96);
+  border-radius:0;
+  padding:10px;
+  box-shadow: none;
+  justify-content:space-between;
+  width:100%;
+  max-width:100%;
+  transition: background 240ms ease, color 240ms ease;
+}
+
+/* Dark controls */
+body.dark .controls {
+  background: rgba(12,18,14,0.88);
+  box-shadow: none;
+}
+
+.btn {
+  background:#ff8a00;
+  color:white;
+  border:none;
+  border-radius:10px;
+  padding:10px 14px;
+  font-size:18px;
+  min-width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action: manipulation;
+}
+
+.btn.secondary {
+  background:#ffd3a8;
+  color:#6b3600;
+}
+
+body.dark .btn {
+  box-shadow: none;
+  color: #fff;
+}
+body.dark .btn.secondary {
+  background:#3a3f36;
+  color:#dfeee3;
+}
+
+.counter {
+  font-size:20px;
+  padding:0 10px;
+  min-width:72px;
+  text-align:center;
+}
+
+.small {
+  font-size:14px;
+  color:#6b3600;
+}
+
+body.dark .small {
+  color:#b6d6b2;
+}
+
+/* Feedback bubble near top - use modifier classes for theme-aware colors */
+.feedback {
+  position:absolute;
+  top:36px;
+  left:50%;
+  transform:translateX(-50%);
+  padding:8px 12px;
+  border-radius:10px;
+  box-shadow:0 6px 18px rgba(0,0,0,0.08);
+  font-weight:600;
+  display:none;
+  transition: background 240ms ease, color 240ms ease, opacity 180ms ease;
+  /* defaults (light theme) */
+  background: rgba(255,255,255,0.95);
+  color: #1f6e2e;
+}
+
+/* success / error variants for light theme */
+.feedback.ok {
+  background: rgba(220,255,220,0.95);
+  color: #1f6e2e;
+}
+.feedback.bad {
+  background: rgba(255,235,235,0.95);
+  color: #7a1a1a;
+}
+
+/* Dark theme base */
+body.dark .feedback {
+  background: rgba(18,28,22,0.9);
+  color: #bff0bb;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+}
+
+/* Dark theme variants override */
+body.dark .feedback.ok {
+  background: rgba(18,40,22,0.8);
+  color: #bff0bb;
+}
+body.dark .feedback.bad {
+  background: rgba(40,18,18,0.7);
+  color: #ffcfcf;
+}
+
+/* Material icons sizing and alignment for buttons */
+.material-icons {
+  font-family: 'Material Icons';
+  font-weight: normal;
+  font-style: normal;
+  font-size: 20px; /* icon glyph size */
+  width:20px;
+  height:20px;
+  display: inline-grid;
+  place-items: center;           /* ensure perfect centering */
+  vertical-align: middle;
+  text-align: center;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  line-height: 1;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Ensure all buttons share stable dimensions so the OK button doesn't shift */
+.btn {
+  background:#ff8a00;
+  color:white;
+  border:none;
+  border-radius:10px;
+  padding:10px 12px;
+  font-size:18px;
+  min-width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  touch-action: manipulation;
+  box-sizing: border-box;
+}
+
+/* make secondary follow same sizing rules */
+.btn.secondary {
+  background:#ffd3a8;
+  color:#6b3600;
+  padding:10px 12px;
+  min-width:44px;
+  height:44px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
