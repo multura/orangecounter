@@ -5,8 +5,9 @@ if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('./sw.js').catch(()=>{/* ignore */});
 }
 
-const W = Math.min(window.innerWidth, window.innerHeight) > 0 ? window.innerWidth : 360;
-const H = Math.min(window.innerWidth, window.innerHeight) > 0 ? window.innerHeight : 640;
+/* Prefer full viewport size for mobile; clamp fallback for odd envs */
+const W = window.innerWidth || 360;
+const H = window.innerHeight || 640;
 
 const app = new PIXI.Application({
   view: undefined,
@@ -21,6 +22,9 @@ document.getElementById('app').appendChild(app.view);
 app.view.style.width = "100%";
 app.view.style.height = "100%";
 app.renderer.view.style.touchAction = "manipulation";
+document.body.style.touchAction = 'manipulation'; // reinforce touch behavior
+// prevent context menu and accidental text selection on long-press mobile
+document.addEventListener('contextmenu', e => e.preventDefault());
 // ensure PIXI renderer background follows theme and keep canvas CSS in sync
 const applyCanvasTheme = (dark) => {
   app.renderer.backgroundColor = dark ? 0x0f1412 : 0xfff7ef;
@@ -383,11 +387,15 @@ function checkAnswer(autoFlag = false){
 /* Start immediately */
 newRound();
 
-/* Resize handling */
-window.addEventListener('resize', ()=>{
+/* Resize handling: ensure canvas and layout reflow nicely on orientation change / safe-area changes */
+function handleResize(){
   const w = window.innerWidth;
   const h = window.innerHeight;
   app.renderer.resize(w,h);
-  // re-layout mandarins on resize
+  app.view.style.width = '100%';
+  app.view.style.height = '100%';
+  // recreate texture at sensible size when screen drastically changes
   layoutMandarins(realCount);
-});
+}
+window.addEventListener('resize', handleResize);
+window.addEventListener('orientationchange', ()=> setTimeout(handleResize, 200));
